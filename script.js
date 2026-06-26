@@ -6,15 +6,6 @@ document.addEventListener('DOMContentLoaded', function() {
     setInterval(() => {
         if(document.getElementById('tiketView').classList.contains('active')) { silentRefreshHistoryData(); }
     }, 10000);
-
-    let touchStartY = 0;
-    document.addEventListener('touchstart', function(e) { touchStartY = e.touches[0].clientY; }, { passive: true });
-    document.addEventListener('touchmove', function(e) {
-        let scrollableEl = e.target.closest('.sheet-list, .bus-detail-panel, .app-container, .ticket-modal-white, .search-results-content');
-        if (!scrollableEl) { if (e.cancelable) e.preventDefault(); return; }
-        let isPullingDown = e.touches[0].clientY > touchStartY;
-        if (isPullingDown && scrollableEl.scrollTop <= 0) { if (e.cancelable) e.preventDefault(); }
-    }, { passive: false });
 });
 
 async function initCityData() {
